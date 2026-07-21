@@ -1,32 +1,52 @@
-# React + TypeScript + Vite
+# payment-optimizer
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+支払い管理・最適化のためのWebアプリ。
 
-Currently, two official plugins are available:
+## 技術スタック
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- [Vite](https://vite.dev/) + [React](https://react.dev/) + TypeScript
+- [Chakra UI](https://chakra-ui.com/) v3(UI)
+- [React Router](https://reactrouter.com/)(ルーティング)
+- [TanStack Query](https://tanstack.com/query)(データ取得・キャッシュ)
+- [React Hook Form](https://react-hook-form.com/) + [Zod](https://zod.dev/)(フォーム・バリデーション)
+- [Supabase](https://supabase.com/)(バックエンド)
+- [Vitest](https://vitest.dev/) + Testing Library(テスト)
+- [oxlint](https://oxc.rs/)(Lint) + [Prettier](https://prettier.io/)(フォーマット)
 
-## React Compiler
+## セットアップ
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+`.nvmrc` に記載のバージョンのNode.jsを使用する:
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+nvm use
+npm install
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+`.env.local` にSupabaseの接続情報を設定する:
+
+```
+VITE_SUPABASE_URL=
+VITE_SUPABASE_ANON_KEY=
+```
+
+## npm scripts
+
+| コマンド | 内容 |
+| --- | --- |
+| `npm run dev` | 開発サーバーを起動 |
+| `npm run build` | 型チェック + 本番ビルド |
+| `npm run preview` | ビルド成果物をローカルでプレビュー |
+| `npm run lint` | oxlintでLint実行 |
+| `npm run test` | Vitestをwatchモードで実行 |
+| `npm run test:run` | Vitestを1回だけ実行 |
+
+## 開発フロー
+
+`main` ブランチは保護されており、直接pushできません。変更はfeatureブランチを作成し、Pull Request経由でマージしてください。
+
+```bash
+git checkout -b feature/xxx
+# 変更 → commit
+git push -u origin feature/xxx
+# GitHub上でPull Requestを作成し、CIが通ったらマージ
+```

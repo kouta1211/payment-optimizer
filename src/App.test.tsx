@@ -1,25 +1,46 @@
 import { render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter } from 'react-router';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { Provider } from '@/components/ui/provider';
+import { AuthProvider } from '@/contexts/AuthContext';
 import App from './App';
 
+vi.mock('@/lib/supabase', () => ({
+  supabase: {
+    auth: {
+      getSession: vi.fn().mockResolvedValue({
+        data: {
+          session: {
+            user: { id: 'test-user-id', email: 'test@example.com' },
+          },
+        },
+      }),
+      onAuthStateChange: vi.fn().mockReturnValue({
+        data: { subscription: { unsubscribe: vi.fn() } },
+      }),
+      signOut: vi.fn(),
+    },
+  },
+}));
+
 describe('App', () => {
-  it('renders without crashing', () => {
+  it('renders the home page once the session resolves', async () => {
     const queryClient = new QueryClient();
     render(
       <Provider>
         <QueryClientProvider client={queryClient}>
           <BrowserRouter>
-            <App />
+            <AuthProvider>
+              <App />
+            </AuthProvider>
           </BrowserRouter>
         </QueryClientProvider>
       </Provider>
     );
 
     expect(
-      screen.getByText(
+      await screen.findByText(
         'Chakra UI と React Router のセットアップが完了しました。'
       )
     ).toBeInTheDocument();

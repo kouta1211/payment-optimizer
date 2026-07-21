@@ -1,17 +1,21 @@
-import { Flex, Heading } from '@chakra-ui/react';
+import { Flex } from '@chakra-ui/react';
 import { Route, Routes } from 'react-router';
-import { ColorModeButton } from '@/components/ui/color-mode';
-import Home from '@/pages/Home';
+import ProtectedRoute from '@/components/ProtectedRoute';
+import AppHeader from '@/components/organisms/AppHeader';
+import Home from '@/components/pages/Home';
+import Login from '@/components/pages/Login';
+import Signup from '@/components/pages/Signup';
 
 function App() {
   return (
     <Flex direction="column" minH="100svh">
-      <Flex as="header" justify="space-between" align="center" px={6} py={4}>
-        <Heading size="md">payment-optimizer</Heading>
-        <ColorModeButton />
-      </Flex>
+      <AppHeader />
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route element={<ProtectedRoute />}>
+          <Route path="/" element={<Home />} />
+        </Route>
       </Routes>
     </Flex>
   );

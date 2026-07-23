@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 import { z } from 'zod';
-import { Box, Button, Heading, Stack, Text } from '@chakra-ui/react';
+import { Button, Heading, Stack, Text } from '@chakra-ui/react';
 import FormField from '@/components/molecules/FormField';
 import { supabase } from '@/lib/supabase';
 
@@ -38,7 +38,7 @@ function LoginForm() {
   return (
     <Stack gap={6}>
       <Heading size="lg">ログイン</Heading>
-      <Box as="form" onSubmit={handleSubmit(onSubmit)}>
+      <form noValidate onSubmit={handleSubmit(onSubmit)}>
         <Stack gap={4}>
           <FormField
             label="メールアドレス"
@@ -57,7 +57,7 @@ function LoginForm() {
             ログイン
           </Button>
         </Stack>
-      </Box>
+      </form>
     </Stack>
   );
 }

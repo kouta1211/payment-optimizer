@@ -4,6 +4,7 @@ import ProtectedRoute from '@/components/ProtectedRoute';
 import AppHeader from '@/components/organisms/AppHeader';
 import Home from '@/components/pages/Home';
 import Login from '@/components/pages/Login';
+import PaymentMethods from '@/components/pages/PaymentMethods';
 import Signup from '@/components/pages/Signup';
 
 function App() {
@@ -15,6 +16,7 @@ function App() {
         <Route path="/signup" element={<Signup />} />
         <Route element={<ProtectedRoute />}>
           <Route path="/" element={<Home />} />
+          <Route path="/payment-methods" element={<PaymentMethods />} />
         </Route>
       </Routes>
     </Flex>

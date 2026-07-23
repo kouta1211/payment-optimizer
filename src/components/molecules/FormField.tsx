@@ -1,7 +1,8 @@
 import { Field, Input } from '@chakra-ui/react';
+import type { ComponentProps } from 'react';
 import type { UseFormRegisterReturn } from 'react-hook-form';
 
-interface FormFieldProps {
+interface FormFieldProps extends Omit<ComponentProps<typeof Input>, 'type'> {
   label: string;
   type?: string;
   error?: string;
@@ -13,11 +14,12 @@ function FormField({
   type = 'text',
   error,
   registration,
+  ...inputProps
 }: FormFieldProps) {
   return (
     <Field.Root invalid={!!error}>
       <Field.Label>{label}</Field.Label>
-      <Input type={type} {...registration} />
+      <Input type={type} {...inputProps} {...registration} />
       <Field.ErrorText>{error}</Field.ErrorText>
     </Field.Root>
   );

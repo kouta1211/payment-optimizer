@@ -1,4 +1,5 @@
 import { Button, Flex, Heading, Text } from '@chakra-ui/react';
+import { Link as RouterLink } from 'react-router';
 import { ColorModeButton } from '@/components/ui/color-mode';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/lib/supabase';
@@ -12,6 +13,8 @@ function AppHeader() {
       <Flex align="center" gap={4}>
         {user && (
           <>
+            <RouterLink to="/">ホーム</RouterLink>
+            <RouterLink to="/payment-methods">決済手段管理</RouterLink>
             <Text fontSize="sm">{user.email}</Text>
             <Button
               size="sm"

@@ -6,6 +6,7 @@ import Home from '@/components/pages/Home';
 import Login from '@/components/pages/Login';
 import PaymentMethods from '@/components/pages/PaymentMethods';
 import Signup from '@/components/pages/Signup';
+import Expenses from '@/components/pages/Expenses';
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
         <Route element={<ProtectedRoute />}>
           <Route path="/" element={<Home />} />
           <Route path="/payment-methods" element={<PaymentMethods />} />
+          <Route path="/expenses" element={<Expenses />} />
         </Route>
       </Routes>
     </Flex>

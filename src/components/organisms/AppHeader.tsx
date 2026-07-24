@@ -15,6 +15,7 @@ function AppHeader() {
           <>
             <RouterLink to="/">ホーム</RouterLink>
             <RouterLink to="/payment-methods">決済手段管理</RouterLink>
+            <RouterLink to="/expenses">支出記録</RouterLink>
             <Text fontSize="sm">{user.email}</Text>
             <Button
               size="sm"

@@ -1,14 +1,13 @@
-import { Container, Heading, VStack } from '@chakra-ui/react';
+import { Heading } from '@chakra-ui/react';
+import PageContainer from '@/components/atoms/PageContainer';
 import MonthlySummary from '@/components/organisms/MonthlySummary';
 
 function Home() {
   return (
-    <Container maxW="container.md" py={16}>
-      <VStack gap={4} align="start">
-        <Heading size="2xl">payment-optimizer</Heading>
-        <MonthlySummary />
-      </VStack>
-    </Container>
+    <PageContainer>
+      <Heading size="2xl">ホーム</Heading>
+      <MonthlySummary />
+    </PageContainer>
   );
 }
 

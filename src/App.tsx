@@ -10,7 +10,7 @@ import Expenses from '@/components/pages/Expenses';
 
 function App() {
   return (
-    <Flex direction="column" minH="100svh">
+    <Flex direction="column" minH="100svh" colorPalette="blue" bg="bg.muted">
       <AppHeader />
       <Routes>
         <Route path="/login" element={<Login />} />

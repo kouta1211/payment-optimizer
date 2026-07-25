@@ -4,6 +4,7 @@
 // 並べて表示する。読み込み中はSpinner等を出す。金額表示は ¥ + toLocaleString() を使う。
 
 import { Center, Flex, Spinner, Stat } from '@chakra-ui/react';
+import Card from '@/components/atoms/Card';
 import { useExpenses } from '@/hooks/useExpenses';
 import { summarizeMonthlyExpenses } from '@/lib/expenseSummary';
 
@@ -12,9 +13,11 @@ function MonthlySummary() {
 
   if (isLoading) {
     return (
-      <Center py={8}>
-        <Spinner />
-      </Center>
+      <Card>
+        <Center py={8}>
+          <Spinner />
+        </Center>
+      </Card>
     );
   }
 
@@ -22,22 +25,24 @@ function MonthlySummary() {
     summarizeMonthlyExpenses(data ?? []);
 
   return (
-    <Flex gap={8}>
-      <Stat.Root>
-        <Stat.Label>今月の支出合計</Stat.Label>
-        <Stat.ValueText>¥{totalAmount.toLocaleString()}</Stat.ValueText>
-      </Stat.Root>
-      <Stat.Root>
-        <Stat.Label>今月の実質支払額</Stat.Label>
-        <Stat.ValueText>
-          ¥{totalEffectiveAmount.toLocaleString()}
-        </Stat.ValueText>
-      </Stat.Root>
-      <Stat.Root>
-        <Stat.Label>還元による節約額</Stat.Label>
-        <Stat.ValueText>¥{savings.toLocaleString()}</Stat.ValueText>
-      </Stat.Root>
-    </Flex>
+    <Card>
+      <Flex gap={8}>
+        <Stat.Root>
+          <Stat.Label>今月の支出合計</Stat.Label>
+          <Stat.ValueText>¥{totalAmount.toLocaleString()}</Stat.ValueText>
+        </Stat.Root>
+        <Stat.Root>
+          <Stat.Label>今月の実質支払額</Stat.Label>
+          <Stat.ValueText>
+            ¥{totalEffectiveAmount.toLocaleString()}
+          </Stat.ValueText>
+        </Stat.Root>
+        <Stat.Root>
+          <Stat.Label>還元による節約額</Stat.Label>
+          <Stat.ValueText>¥{savings.toLocaleString()}</Stat.ValueText>
+        </Stat.Root>
+      </Flex>
+    </Card>
   );
 }
 

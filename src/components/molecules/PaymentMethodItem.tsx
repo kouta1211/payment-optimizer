@@ -1,4 +1,5 @@
 import { Badge, Button, Flex, Text } from '@chakra-ui/react';
+import ListItemCard from '@/components/atoms/ListItemCard';
 import { useSetPaymentMethodActive } from '@/hooks/usePaymentMethods';
 import { PAYMENT_METHOD_TYPE_OPTIONS } from '@/types/paymentMethod';
 import type { PaymentMethod } from '@/types/paymentMethod';
@@ -15,14 +16,7 @@ function PaymentMethodItem({
     )?.label ?? paymentMethod.method_type;
 
   return (
-    <Flex
-      justify="space-between"
-      align="center"
-      borderWidth="1px"
-      borderRadius="md"
-      px={4}
-      py={3}
-    >
+    <ListItemCard>
       <Flex direction="column">
         <Text fontWeight="bold">{paymentMethod.name}</Text>
         <Text fontSize="sm" color="fg.muted">
@@ -47,7 +41,7 @@ function PaymentMethodItem({
           {paymentMethod.is_active ? '無効化' : '有効化'}
         </Button>
       </Flex>
-    </Flex>
+    </ListItemCard>
   );
 }
 

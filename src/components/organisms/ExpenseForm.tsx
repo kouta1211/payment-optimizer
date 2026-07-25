@@ -6,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { Button, Heading, Stack, Text } from '@chakra-ui/react';
+import Card from '@/components/atoms/Card';
 import FormField from '@/components/molecules/FormField';
 import SelectField from '@/components/molecules/SelectField';
 import { useCreateExpense } from '@/hooks/useExpenses';
@@ -56,55 +57,57 @@ function ExpenseForm() {
     .map((pm) => ({ value: pm.id, label: pm.name }));
 
   return (
-    <Stack gap={4}>
-      <Heading size="md">支出記録</Heading>
-      <form noValidate onSubmit={handleSubmit(onSubmit)}>
-        <Stack gap={4}>
-          <SelectField
-            label="使用したカード"
-            options={paymentMethodOptions}
-            error={errors.paymentMethodId?.message}
-            registration={register('paymentMethodId')}
-          />
-          <FormField
-            label="金額"
-            type="number"
-            min={0}
-            error={errors.amount?.message}
-            registration={register('amount', { valueAsNumber: true })}
-          />
-          <FormField
-            label="カテゴリ"
-            error={errors.category?.message}
-            registration={register('category')}
-          />
-          <FormField
-            label="店舗"
-            error={errors.store?.message}
-            registration={register('store')}
-          />
-          <FormField
-            label="支払日"
-            type="date"
-            error={errors.paidAt?.message}
-            registration={register('paidAt')}
-          />
-          <FormField
-            label="メモ"
-            error={errors.memo?.message}
-            registration={register('memo')}
-          />
-          {error && <Text color="fg.error">{error.message}</Text>}
-          <Button
-            type="submit"
-            loading={isSubmitting || isPending}
-            alignSelf="start"
-          >
-            記録する
-          </Button>
-        </Stack>
-      </form>
-    </Stack>
+    <Card>
+      <Stack gap={4}>
+        <Heading size="md">支出記録</Heading>
+        <form noValidate onSubmit={handleSubmit(onSubmit)}>
+          <Stack gap={4}>
+            <SelectField
+              label="使用したカード"
+              options={paymentMethodOptions}
+              error={errors.paymentMethodId?.message}
+              registration={register('paymentMethodId')}
+            />
+            <FormField
+              label="金額"
+              type="number"
+              min={0}
+              error={errors.amount?.message}
+              registration={register('amount', { valueAsNumber: true })}
+            />
+            <FormField
+              label="カテゴリ"
+              error={errors.category?.message}
+              registration={register('category')}
+            />
+            <FormField
+              label="店舗"
+              error={errors.store?.message}
+              registration={register('store')}
+            />
+            <FormField
+              label="支払日"
+              type="date"
+              error={errors.paidAt?.message}
+              registration={register('paidAt')}
+            />
+            <FormField
+              label="メモ"
+              error={errors.memo?.message}
+              registration={register('memo')}
+            />
+            {error && <Text color="fg.error">{error.message}</Text>}
+            <Button
+              type="submit"
+              loading={isSubmitting || isPending}
+              alignSelf="start"
+            >
+              記録する
+            </Button>
+          </Stack>
+        </form>
+      </Stack>
+    </Card>
   );
 }
 

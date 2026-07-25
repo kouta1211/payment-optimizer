@@ -21,6 +21,11 @@ vi.mock('@/lib/supabase', () => ({
       }),
       signOut: vi.fn(),
     },
+    from: vi.fn(() => ({
+      select: vi.fn(() => ({
+        order: vi.fn().mockResolvedValue({ data: [], error: null }),
+      })),
+    })),
   },
 }));
 
@@ -39,10 +44,6 @@ describe('App', () => {
       </Provider>
     );
 
-    expect(
-      await screen.findByText(
-        'Chakra UI と React Router のセットアップが完了しました。'
-      )
-    ).toBeInTheDocument();
+    expect(await screen.findByText('今月の支出合計')).toBeInTheDocument();
   });
 });

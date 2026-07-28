@@ -1,8 +1,3 @@
-// TODO: expensesテーブルへのSupabaseクエリ関数群(src/lib/paymentMethods.ts と対応)。
-// - fetchExpenses(): order('paid_at', { ascending: false }) で取得
-// - createExpense(): amount と reward_rate_applied のみ送信する(effective_amountは
-//   生成列のためINSERTペイロードに含めない)
-
 import { supabase } from '@/lib/supabase';
 import type { Expense } from '@/types/expense';
 
@@ -39,5 +34,10 @@ export async function createExpense(input: {
     memo: input.memo,
   });
 
+  if (error) throw error;
+}
+
+export async function deleteExpense(id: string) {
+  const { error } = await supabase.from('expenses').delete().eq('id', id);
   if (error) throw error;
 }

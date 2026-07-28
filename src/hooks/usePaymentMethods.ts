@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '@/contexts/AuthContext';
 import {
   createPaymentMethod,
+  deletePaymentMethod,
   fetchPaymentMethods,
   setPaymentMethodActive,
 } from '@/lib/paymentMethods';
@@ -25,6 +26,8 @@ export function useCreatePaymentMethod() {
       name: string;
       methodType: PaymentMethodType;
       rewardRate: number;
+      bonusCategory: string | null;
+      bonusRewardRate: number | null;
     }) => createPaymentMethod({ userId: user!.id, ...input }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: PAYMENT_METHODS_QUERY_KEY });
@@ -37,6 +40,16 @@ export function useSetPaymentMethodActive() {
 
   return useMutation({
     mutationFn: setPaymentMethodActive,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: PAYMENT_METHODS_QUERY_KEY });
+    },
+  });
+}
+
+export function useDeletePaymentMethod() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: deletePaymentMethod,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: PAYMENT_METHODS_QUERY_KEY });
     },

@@ -18,12 +18,16 @@ export async function createPaymentMethod(input: {
   name: string;
   methodType: PaymentMethodType;
   rewardRate: number;
+  bonusCategory: string | null;
+  bonusRewardRate: number | null;
 }) {
   const { error } = await supabase.from('payment_methods').insert({
     user_id: input.userId,
     name: input.name,
     method_type: input.methodType,
     reward_rate: input.rewardRate,
+    bonus_category: input.bonusCategory,
+    bonus_reward_rate: input.bonusRewardRate,
   });
 
   if (error) throw error;
@@ -39,5 +43,13 @@ export async function setPaymentMethodActive(input: {
     .update({ is_active: input.isActive, updated_at: new Date().toISOString() })
     .eq('id', input.id);
 
+  if (error) throw error;
+}
+
+export async function deletePaymentMethod(id: string) {
+  const { error } = await supabase
+    .from('payment_methods')
+    .delete()
+    .eq('id', id);
   if (error) throw error;
 }

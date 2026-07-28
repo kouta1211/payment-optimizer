@@ -8,6 +8,8 @@ const NAV_LINKS = [
   { to: '/', label: 'ホーム' },
   { to: '/payment-methods', label: '決済手段管理' },
   { to: '/expenses', label: '支出記録' },
+  { to: '/settings', label: '設定' },
+  { to: '/data-overview', label: 'データ確認' },
 ];
 
 function AppHeader() {
@@ -17,8 +19,10 @@ function AppHeader() {
   return (
     <Flex
       as="header"
+      direction={{ base: 'column', md: 'row' }}
       justify="space-between"
-      align="center"
+      align={{ base: 'stretch', md: 'center' }}
+      gap={{ base: 3, md: 0 }}
       px={6}
       py={4}
       bg="colorPalette.solid"
@@ -26,7 +30,12 @@ function AppHeader() {
       boxShadow="sm"
     >
       <Heading size="md">キャッシュレス最適化</Heading>
-      <Flex align="center" gap={4}>
+      <Flex
+        align="center"
+        wrap="wrap"
+        gap={{ base: 2, md: 4 }}
+        justify={{ base: 'center', md: 'flex-end' }}
+      >
         {user && (
           <>
             {NAV_LINKS.map((navLink) => {
@@ -42,7 +51,9 @@ function AppHeader() {
                 </Link>
               );
             })}
-            <Text fontSize="sm">{user.email}</Text>
+            <Text fontSize="sm" display={{ base: 'none', md: 'block' }}>
+              {user.email}
+            </Text>
             <Button
               size="sm"
               variant="ghost"

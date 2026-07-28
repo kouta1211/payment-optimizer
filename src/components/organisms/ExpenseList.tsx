@@ -1,10 +1,11 @@
-// TODO: 支出一覧表示(src/components/organisms/expenseList.tsx と対応)。
-// 読み込み中/エラー/0件/一覧の出し分けをして、ExpenseItemを並べる。
-
 import { useExpenses } from '@/hooks/useExpenses';
 import { Center, Spinner, Stack, Text } from '@chakra-ui/react';
 import ExpenseItem from '@/components/molecules/ExpenseItem';
 import { usePaymentMethods } from '@/hooks/usePaymentMethods';
+import {
+  getOptimalRewardRate,
+  isOptimalExpense,
+} from '@/lib/paymentOptimization';
 
 function ExpenseList() {
   const { data, isLoading, isError, error } = useExpenses();
@@ -29,16 +30,24 @@ function ExpenseList() {
 
   return (
     <Stack gap={3}>
-      {data.map((expense) => (
-        <ExpenseItem
-          key={expense.id}
-          expense={expense}
-          paymentMethodName={
-            paymentMethods?.find((pm) => pm.id === expense.payment_method_id)
-              ?.name ?? ''
-          }
-        />
-      ))}
+      {data.map((expense) => {
+        const optimalRewardRate = getOptimalRewardRate(
+          paymentMethods ?? [],
+          expense.category
+        );
+        const isOptimal = isOptimalExpense(expense, optimalRewardRate);
+        return (
+          <ExpenseItem
+            key={expense.id}
+            expense={expense}
+            paymentMethodName={
+              paymentMethods?.find((pm) => pm.id === expense.payment_method_id)
+                ?.name ?? ''
+            }
+            isOptimal={isOptimal}
+          />
+        );
+      })}
     </Stack>
   );
 }

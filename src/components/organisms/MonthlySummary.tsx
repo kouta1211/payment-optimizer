@@ -1,15 +1,16 @@
-// TODO: 今月の集計表示(src/components/organisms/PaymentMethodList.tsx 等と対応)。
-// useExpenses()で一覧を取得し、src/lib/expenseSummary.ts の関数で集計してから、
-// Stat.Root / Stat.Label / Stat.ValueText を3セット(支出合計・実質支払額合計・節約額)
-// 並べて表示する。読み込み中はSpinner等を出す。金額表示は ¥ + toLocaleString() を使う。
-
-import { Center, Flex, Spinner, Stat } from '@chakra-ui/react';
+import { Center, SimpleGrid, Spinner, Stat } from '@chakra-ui/react';
 import Card from '@/components/atoms/Card';
 import { useExpenses } from '@/hooks/useExpenses';
-import { summarizeMonthlyExpenses } from '@/lib/expenseSummary';
+import { usePaymentMethods } from '@/hooks/usePaymentMethods';
+import {
+  filterCurrentMonthExpenses,
+  summarizeMonthlyExpenses,
+} from '@/lib/expenseSummary';
+import { summarizeMissedOptimization } from '@/lib/paymentOptimization';
 
 function MonthlySummary() {
   const { data, isLoading } = useExpenses();
+  const { data: paymentMethods } = usePaymentMethods();
 
   if (isLoading) {
     return (
@@ -23,10 +24,15 @@ function MonthlySummary() {
 
   const { totalAmount, totalEffectiveAmount, savings } =
     summarizeMonthlyExpenses(data ?? []);
+  const currentMonthExpense = filterCurrentMonthExpenses(data ?? []);
+  const { missedCount, missedAmount } = summarizeMissedOptimization(
+    currentMonthExpense,
+    paymentMethods ?? []
+  );
 
   return (
     <Card>
-      <Flex gap={8}>
+      <SimpleGrid columns={{ base: 2, md: 4 }} gap={{ base: 4, md: 8 }}>
         <Stat.Root>
           <Stat.Label>今月の支出合計</Stat.Label>
           <Stat.ValueText>¥{totalAmount.toLocaleString()}</Stat.ValueText>
@@ -41,7 +47,15 @@ function MonthlySummary() {
           <Stat.Label>還元による節約額</Stat.Label>
           <Stat.ValueText>¥{savings.toLocaleString()}</Stat.ValueText>
         </Stat.Root>
-      </Flex>
+        {missedCount > 0 && (
+          <Stat.Root>
+            <Stat.Label>最適でない支払い</Stat.Label>
+            <Stat.ValueText>
+              {missedCount}件 / 機会損失 ¥{missedAmount.toLocaleString()}
+            </Stat.ValueText>
+          </Stat.Root>
+        )}
+      </SimpleGrid>
     </Card>
   );
 }

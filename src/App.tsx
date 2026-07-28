@@ -7,6 +7,8 @@ import Login from '@/components/pages/Login';
 import PaymentMethods from '@/components/pages/PaymentMethods';
 import Signup from '@/components/pages/Signup';
 import Expenses from '@/components/pages/Expenses';
+import Settings from '@/components/pages/Settings';
+import DataOverview from '@/components/pages/DataOverview';
 
 function App() {
   return (
@@ -19,6 +21,8 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/payment-methods" element={<PaymentMethods />} />
           <Route path="/expenses" element={<Expenses />} />
+          <Route path="/settings" element={<Settings />} />
+          <Route path="/data-overview" element={<DataOverview />} />
         </Route>
       </Routes>
     </Flex>

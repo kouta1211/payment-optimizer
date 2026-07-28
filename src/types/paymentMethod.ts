@@ -18,6 +18,8 @@ export interface PaymentMethod {
   name: string;
   method_type: PaymentMethodType;
   reward_rate: number;
+  bonus_category: string | null;
+  bonus_reward_rate: number | null;
   is_active: boolean;
   created_at: string;
   updated_at: string;

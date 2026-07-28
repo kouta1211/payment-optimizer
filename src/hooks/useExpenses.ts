@@ -1,11 +1,6 @@
-// TODO: expenses用のReact Queryフック(src/hooks/usePaymentMethods.ts と対応)。
-// useExpenses() / useCreateExpense() を用意する。
-// useCreateExpense内で、選択されたpayment_method_idからusePaymentMethods()の
-// 結果を参照し、その時点のreward_rateをreward_rate_appliedとして送信する。
-
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '@/contexts/AuthContext';
-import { createExpense, fetchExpenses } from '@/lib/expenses';
+import { createExpense, deleteExpense, fetchExpenses } from '@/lib/expenses';
 
 const EXPENSES_QUERY_KEY = ['expenses'];
 
@@ -30,6 +25,16 @@ export function useCreateExpense() {
       paid_at: string;
       memo: string;
     }) => createExpense({ userId: user!.id, ...input }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: EXPENSES_QUERY_KEY });
+    },
+  });
+}
+
+export function useDeleteExpense() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: deleteExpense,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: EXPENSES_QUERY_KEY });
     },
